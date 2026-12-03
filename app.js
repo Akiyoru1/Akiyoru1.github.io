@@ -1,8 +1,7 @@
 // Код с картинки-капчи (поменяй на свой текст, который написан на img/capcha.jpg)
 const CAPTCHA_CODE = 'DR2X2';
 
-// --- 1. Слайдер с автопрокруткой и точками-индикаторами ---
-const sliderContainer = document.querySelector('.slider-container');
+// --- 1. Слайдер изображений (ручное переключение) ---
 const slider = document.querySelector('.slider');
 const prevButton = document.querySelector('.prev-button');
 const nextButton = document.querySelector('.next-button');
@@ -11,7 +10,6 @@ const sliderDotsContainer = document.getElementById('sliderDots');
 const slides = Array.from(slider.querySelectorAll('img'));
 const slideCount = slides.length;
 let slideIndex = 0;
-let autoSlideTimer = null;
 
 // Создаём точки навигации под количество слайдов
 const dots = slides.map((_, index) => {
@@ -22,21 +20,13 @@ const dots = slides.map((_, index) => {
   dot.addEventListener('click', () => {
     slideIndex = index;
     updateSlider();
-    resetAutoSlide();
   });
   sliderDotsContainer.appendChild(dot);
   return dot;
 });
 
-prevButton.addEventListener('click', () => {
-  showPreviousSlide();
-  resetAutoSlide();
-});
-
-nextButton.addEventListener('click', () => {
-  showNextSlide();
-  resetAutoSlide();
-});
+prevButton.addEventListener('click', showPreviousSlide);
+nextButton.addEventListener('click', showNextSlide);
 
 function showPreviousSlide() {
   slideIndex = (slideIndex - 1 + slideCount) % slideCount;
@@ -49,9 +39,7 @@ function showNextSlide() {
 }
 
 function updateSlider() {
-  slides.forEach((slide, index) => {
-    slide.style.display = index === slideIndex ? 'block' : 'none';
-  });
+  slider.style.transform = `translateX(-${slideIndex * 100}%)`;
   dots.forEach((dot, index) => {
     dot.classList.toggle('active', index === slideIndex);
   });
@@ -60,20 +48,7 @@ function updateSlider() {
   }
 }
 
-function startAutoSlide() {
-  autoSlideTimer = setInterval(showNextSlide, 4000);
-}
-
-function resetAutoSlide() {
-  clearInterval(autoSlideTimer);
-  startAutoSlide();
-}
-
-sliderContainer.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
-sliderContainer.addEventListener('mouseleave', startAutoSlide);
-
 updateSlider();
-startAutoSlide();
 
 // --- 2. Полноэкранный просмотр изображений ---
 function openFullscreenImage(element) {
@@ -112,7 +87,7 @@ const demoScenes = [
   },
   {
     speakerEn: 'Chiaki Nanami',
-    speakerRu: 'Тиаки Нанами',
+    speakerRu: 'Чиаки Нанами',
     hudEn: 'Class Trial • Nonstop Debate',
     hudRu: 'Классный суд • Нон-стоп дебаты',
     textEn: 'Look closely at the timeline in the Truth Bullets. There is a clear contradiction in that statement.',
@@ -182,28 +157,50 @@ filterButtons.forEach((button) => {
   });
 });
 
-// --- 5. Живой поиск по глоссарию ---
+// --- 5. Вкладки и живой поиск по глоссарию ---
+const glossaryTabs = document.querySelectorAll('.glossary-tab-btn');
 const glossarySearch = document.getElementById('glossarySearch');
 const glossaryCount = document.getElementById('glossaryCount');
 const glossaryRows = Array.from(document.querySelectorAll('#glossaryTable tbody tr')).filter(
   (row) => row.id !== 'noResultsRow'
 );
 const noResultsRow = document.getElementById('noResultsRow');
+let activeGlossaryTab = 'terms';
 
-glossarySearch.addEventListener('input', () => {
+function updateGlossaryView() {
   const query = glossarySearch.value.trim().toLowerCase();
+  const groupRows = glossaryRows.filter((row) => row.dataset.group === activeGlossaryTab);
   let visibleCount = 0;
 
   glossaryRows.forEach((row) => {
-    const text = row.textContent.toLowerCase();
-    const isMatch = text.includes(query);
-    row.style.display = isMatch ? '' : 'none';
-    if (isMatch) visibleCount += 1;
+    const inActiveTab = row.dataset.group === activeGlossaryTab;
+    const matchesQuery = row.textContent.toLowerCase().includes(query);
+    const shouldShow = inActiveTab && matchesQuery;
+    row.style.display = shouldShow ? '' : 'none';
+    if (shouldShow) visibleCount += 1;
   });
 
-  glossaryCount.textContent = `Показано: ${visibleCount} из ${glossaryRows.length}`;
+  glossaryCount.textContent = `Показано: ${visibleCount} из ${groupRows.length}`;
   noResultsRow.style.display = visibleCount === 0 ? '' : 'none';
+}
+
+glossaryTabs.forEach((tabBtn) => {
+  tabBtn.addEventListener('click', () => {
+    glossaryTabs.forEach((btn) => btn.classList.remove('active'));
+    tabBtn.classList.add('active');
+    activeGlossaryTab = tabBtn.dataset.glossaryTab;
+
+    glossarySearch.placeholder =
+      activeGlossaryTab === 'terms'
+        ? 'Поиск по терминам (например: суд, пуля, монокума)...'
+        : 'Поиск по имени или таланту (например: Хигаши, Геймерша, Везунчик)...';
+
+    updateGlossaryView();
+  });
 });
+
+glossarySearch.addEventListener('input', updateGlossaryView);
+updateGlossaryView();
 
 // --- 6. Кнопка плавной прокрутки наверх ---
 const scrollToTopButton = document.getElementById('scrollToTopButton');
@@ -223,7 +220,7 @@ scrollToTopButton.addEventListener('click', () => {
   });
 });
 
-// --- 7. Переключение тёмной и светлой темы ---
+// --- 7. Переключение темы и 3 вариантов фона ---
 const themeToggle = document.getElementById('themeToggle');
 const savedTheme = localStorage.getItem('site-theme') || 'dark';
 applyTheme(savedTheme);
@@ -238,6 +235,31 @@ themeToggle.addEventListener('click', () => {
 function applyTheme(theme) {
   document.body.setAttribute('data-theme', theme);
   themeToggle.textContent = theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+}
+
+const bgToggle = document.getElementById('bgToggle');
+const bgModes = [
+  { id: 'pattern', label: 'Фон: Паттерн' },
+  { id: 'art', label: 'Фон: Арт острова' },
+  { id: 'solid', label: 'Фон: Однотонный' }
+];
+const savedBg = localStorage.getItem('site-bg') || 'pattern';
+applyBackground(savedBg);
+
+bgToggle.addEventListener('click', () => {
+  const currentBg = document.body.getAttribute('data-bg') || 'pattern';
+  const currentIndex = bgModes.findIndex((mode) => mode.id === currentBg);
+  const nextMode = bgModes[(currentIndex + 1) % bgModes.length];
+  applyBackground(nextMode.id);
+  localStorage.setItem('site-bg', nextMode.id);
+});
+
+function applyBackground(bgId) {
+  const mode = bgModes.find((m) => m.id === bgId) || bgModes[0];
+  document.body.setAttribute('data-bg', mode.id);
+  if (bgToggle) {
+    bgToggle.textContent = mode.label;
+  }
 }
 
 // --- 8. Проверка формы и капчи ---

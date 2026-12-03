@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Danganronpa 2x2 — Фанатская локализация</title>
   <link rel="shortcut icon" href="img/logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
-<body data-theme="dark">
+<body data-theme="dark" data-bg="pattern">
 
   <!-- Шапка сайта -->
   <header>
@@ -30,9 +33,14 @@
         </ul>
       </nav>
 
-      <button id="themeToggle" class="theme-btn" type="button" aria-label="Переключить тему">
-        Светлая тема
-      </button>
+      <div class="header-controls">
+        <button id="bgToggle" class="theme-btn" type="button" aria-label="Сменить стиль фона">
+          Фон: Паттерн
+        </button>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Переключить тему">
+          Светлая тема
+        </button>
+      </div>
     </div>
   </header>
 
@@ -55,32 +63,34 @@
     <div class="text_o_nas">
       <h2>О проекте локализации</h2>
       <p>
-        <strong>Danganronpa 2x2</strong> — переосмысление культовой детективной визуальной новеллы.
-        Этот сайт создан как стартовая площадка моего первого сольного хобби-проекта по переводу игры на русский язык.
+        <strong>Danganronpa 2x2</strong> выходит <strong>14 января 2027 года</strong> и включает сразу два полноценных
+        сценария: обновлённый <strong>Original Mode</strong> и совершенно новый <strong>Slayhem Mode</strong> с другими
+        жертвами, убийцами и загадками, не уступающий оригиналу по объёму.
       </p>
       <p>
-        Главная цель — аккуратно перенести атмосферу оригинального сценария, перевести интерфейс, меню и сюжетные
-        диалоги, сохранив игру слов и характер каждого персонажа.
+        В игре заявлены только английский, японский и китайский языки.
+        Этот сайт создан как площадка моего первого сольного хобби-проекта по переводу игры на русский язык —
+        от интерфейса и улик до всех сюжетных диалогов.
       </p>
 
       <div class="project-stats">
         <div class="stat-box">
-          <span class="stat-label">Статус</span>
-          <span class="stat-value">Подготовка и разбор</span>
+          <span class="stat-label">Релиз игры</span>
+          <span class="stat-value">14 января 2027</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Формат</span>
-          <span class="stat-value">Сольный хобби-проект</span>
+          <span class="stat-label">Сценарии</span>
+          <span class="stat-value">Original + Slayhem Mode</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Охват</span>
-          <span class="stat-value">Интерфейс + Сюжет</span>
+          <span class="stat-label">Официальный RU</span>
+          <span class="stat-value">Отсутствует (EN / JP)</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Новая секция: Интерактивный пример перевода (EN <-> RU) -->
+  <!-- Секция: Интерактивный пример перевода (EN <-> RU) -->
   <section id="demo-translation">
     <h2 class="section-heading">Интерактивный пример локализации</h2>
     <div class="vn-window">
@@ -111,23 +121,22 @@
     </div>
   </section>
 
-  <!-- Новая секция: Анонс-трейлер игры -->
-<section id="trailer">
-  <h2 class="section-heading">Анонс-трейлер Danganronpa 2x2</h2>
-  <div class="video-card">
-    <iframe
-      class="trailer-video"
-      src="https://www.youtube.com/embed/c8FQVURlhxU"
-      title="YouTube video player"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen>
-    </iframe>
-    <p class="video-caption">
-      Официальный тизер-анонс переиздания. Именно на базе этих материалов составляется первичный глоссарий имён и интерфейсных элементов.
-    </p>
-  </div>
-</section>
+  <!-- Секция: Анонс-трейлер игры -->
+  <section id="trailer">
+    <h2 class="section-heading">Анонс-трейлер Danganronpa 2x2</h2>
+    <div class="video-card">
+      <iframe
+        class="trailer-video"
+        src="https://www.youtube.com/embed/ID_ВИДЕО"
+        title="Анонс-трейлер Danganronpa 2x2"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+      <p class="video-caption">
+        Официальный трейлер переиздания. Именно на базе анонсов и материалов игры составляется первичный глоссарий имён, талантов и интерфейсных элементов.
+      </p>
+    </div>
+  </section>
 
   <!-- Секция 2: Галерея из 6 карточек с фильтром категорий -->
   <section id="section2">
@@ -143,66 +152,66 @@
       <!-- Карточка 1 -->
       <div class="column" data-category="game">
         <span class="card-tag">Об игре</span>
-        <h3>Тропический остров и новый сюжет</h3>
-        <img src="img/5.jpg" alt="Атмосфера игры" class="pic" onclick="openFullscreenImage(this)">
+        <h3>Два сценария: Original и Slayhem</h3>
+        <img src="img/5.jpg" alt="Два режима игры" class="pic" onclick="openFullscreenImage(this)">
         <p>
-          События разворачиваются на солнечном острове Джаббервок, где беззаботный отдых быстро превращается
-          в психологическую игру на выживание с неожиданными сюжетными развилками.
+          Помимо классического сюжета на острове Бармаглот, в игру добавлен режим Slayhem Mode с новыми
+          уликами, жертвами и преступниками — объём текста вырос вдвое.
         </p>
       </div>
 
       <!-- Карточка 2 -->
       <div class="column" data-category="game">
         <span class="card-tag">Об игре</span>
-        <h3>Харизматичные персонажи</h3>
-        <img src="img/6.jpg" alt="Персонажи" class="pic" onclick="openFullscreenImage(this)">
+        <h3>19 героев и новый ученик Хигаши</h3>
+        <img src="img/6.jpg" alt="Персонажи и Хигаши" class="pic" onclick="openFullscreenImage(this)">
         <p>
-          Шестнадцать учеников с уникальными талантами, сотнями реплик и фирменным юмором.
-          Передача их манеры речи — одна из самых интересных задач при адаптации текста.
+          К шестнадцати ученикам, Монокуме и Мономи присоединился таинственный студент Хигаши с неизвестным
+          талантом, который сыграет важную роль в режиме Slayhem Mode.
         </p>
       </div>
 
       <!-- Карточка 3 -->
       <div class="column" data-category="game">
         <span class="card-tag">Об игре</span>
-        <h3>Динамичные классные суды</h3>
+        <h3>Классные суды и новые загадки</h3>
         <img src="img/7.jpg" alt="Классный суд" class="pic" onclick="openFullscreenImage(this)">
         <p>
-          Расследование улик и напряжённые дебаты, где нужно искать противоречия в словах оппонентов
-          на скорости — интерфейс мини-игр требует чёткого и лаконичного перевода.
+          Расследование улик, нон-стоп дебаты и дуэли возражений с обновлённой подачей и анимациями
+          персонажей — динамичные мини-игры требуют точного и лаконичного перевода.
         </p>
       </div>
 
       <!-- Карточка 4 -->
       <div class="column" data-category="work">
         <span class="card-tag tag-work">Этап 1</span>
-        <h3>Разбор ресурсов и шрифты</h3>
+        <h3>Разбор архивов и кириллица</h3>
         <img src="img/8.jpg" alt="Работа со шрифтами" class="pic" onclick="openFullscreenImage(this)">
         <p>
-          Распаковка игровых архивов, изучение формата хранения текста
-          и подбор кириллических шрифтов, близких по стилю к оригиналу.
+          После релиза 14 января 2027 года предстоит распаковать ресурсы,
+          изучить формат текста и подключить кириллические шрифты в стиле оригинала.
         </p>
       </div>
 
       <!-- Карточка 5 -->
       <div class="column" data-category="work">
         <span class="card-tag tag-work">Этап 2</span>
-        <h3>Перевод меню и диалогов</h3>
+        <h3>Перевод Original и Slayhem Mode</h3>
         <img src="img/9.jpg" alt="Перевод текста" class="pic" onclick="openFullscreenImage(this)">
         <p>
-          Составление единого глоссария имён, талантов и терминов, после чего идёт последовательный
-          перевод системных сообщений, интерфейса и сюжетных глав.
+          Перенос проверенной терминологии для Original Mode и последовательный перевод с нуля
+          нового сценария Slayhem Mode, интерфейса и описаний улик.
         </p>
       </div>
 
       <!-- Карточка 6 -->
       <div class="column" data-category="work">
         <span class="card-tag tag-work">Этап 3</span>
-        <h3>Редактура и тестирование</h3>
+        <h3>Редактура и тестирование в игре</h3>
         <img src="img/10.jpg" alt="Тестирование в игре" class="pic" onclick="openFullscreenImage(this)">
         <p>
-          Проверка готового текста непосредственно в игре: вычитка опечаток, контроль переносов строк
-          в диалоговых окнах и сборка финального патча.
+          Сверка имён и талантов по глоссарию, контроль переносов строк в диалоговых окнах
+          на ПК и сборка финального патча-русификатора.
         </p>
       </div>
     </div>
@@ -229,32 +238,32 @@
         </thead>
         <tbody>
           <tr>
-            <td>0. Подготовка</td>
-            <td>Создание сайта-визитки, сбор справочных материалов и глоссария</td>
+            <td>0. Подготовка (до 14.01.2027)</td>
+            <td>Создание сайта-визитки, составление глоссария терминов, имён и талантов</td>
             <td>Выполняется</td>
             <td>
               <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
             </td>
           </tr>
           <tr>
-            <td>1. Техническая часть</td>
-            <td>Изучение структуры архивов, распаковка текста и настройка кириллицы</td>
-            <td>В работе</td>
+            <td>1. Технический разбор</td>
+            <td>Распаковка архивов ПК-версии, настройка кириллицы (шрифты линейки Rodin)</td>
+            <td>Ожидание релиза</td>
             <td>
-              <div class="progress-bar"><div class="progress-fill" style="width: 25%;"></div></div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 15%;"></div></div>
             </td>
           </tr>
           <tr>
-            <td>2. Перевод текста</td>
-            <td>Перевод главного меню, интерфейса, описаний улик и сюжета</td>
+            <td>2. Перевод Original Mode</td>
+            <td>Локализация интерфейса, меню, улик и классического сценария</td>
             <td>Запланировано</td>
             <td>
               <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
             </td>
           </tr>
           <tr>
-            <td>3. Релиз русификатора</td>
-            <td>Внутриигровой тест, исправление багов и публикация сборки</td>
+            <td>3. Перевод Slayhem Mode и тест</td>
+            <td>Перевод нового сценария с Хигаши, внутриигровая вычитка и релиз сборки</td>
             <td>Запланировано</td>
             <td>
               <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
@@ -265,15 +274,25 @@
     </div>
   </section>
 
-  <!-- Новая секция: Мини-глоссарий с живым поиском -->
+  <!-- Секция: Глоссарий с вкладками (Термины / Персонажи) и живым поиском -->
   <section id="glossary">
-    <h2 class="section-heading">Глоссарий терминов перевода</h2>
+    <h2 class="section-heading">Глоссарий локализации</h2>
+
+    <div class="glossary-tabs" role="tablist" aria-label="Разделы глоссария">
+      <button type="button" class="glossary-tab-btn active" data-glossary-tab="terms">
+        Игровые термины (8)
+      </button>
+      <button type="button" class="glossary-tab-btn" data-glossary-tab="characters">
+        Персонажи и таланты (19)
+      </button>
+    </div>
+
     <div class="glossary-controls">
       <input
         type="search"
         id="glossarySearch"
         class="glossary-input"
-        placeholder="Поиск по термину или переводу (например: суд, пуля, монокума)..."
+        placeholder="Поиск по терминам (например: суд, пуля, монокума)..."
         aria-label="Поиск по глоссарию"
       >
       <span id="glossaryCount" class="glossary-count">Показано: 8 из 8</span>
@@ -283,63 +302,277 @@
       <table id="glossaryTable" class="roadmap-table">
         <thead>
           <tr>
-            <th>Оригинал (EN)</th>
-            <th>Перевод (RU)</th>
-            <th>Категория</th>
-            <th>Примечание</th>
+            <th id="colHeaderEn">Оригинал (EN)</th>
+            <th id="colHeaderRu">Перевод (RU)</th>
+            <th id="colHeaderExtra">Категория / Талант</th>
+            <th id="colHeaderNote">Примечание</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <!-- Вкладка 1: Игровые термины -->
+          <tr data-group="terms">
             <td><strong>Class Trial</strong></td>
             <td>Классный суд</td>
             <td>Геймплей</td>
             <td>Основной режим дебатов и поиска виновного</td>
           </tr>
-          <tr>
+          <tr data-group="terms">
             <td><strong>Truth Bullet</strong></td>
             <td>Пуля правды</td>
             <td>Интерфейс</td>
             <td>Улики и факты, используемые для опровержения лжи</td>
           </tr>
-          <tr>
+          <tr data-group="terms">
             <td><strong>Nonstop Debate</strong></td>
             <td>Нон-стоп дебаты</td>
             <td>Мини-игра</td>
             <td>Скоростное обсуждение с поиском слабых мест в репликах</td>
           </tr>
-          <tr>
-            <td><strong>Ultimate</strong></td>
-            <td>Абсолютный</td>
-            <td>Титулы</td>
-            <td>Обозначение уникального таланта каждого ученика</td>
+          <tr data-group="terms">
+            <td><strong>Slayhem Mode</strong></td>
+            <td>Режим «Слейхем»</td>
+            <td>Режим игры</td>
+            <td>Новый сценарий Danganronpa 2x2 с другими жертвами и убийцами</td>
           </tr>
-          <tr>
+          <tr data-group="terms">
             <td><strong>Hope's Peak Academy</strong></td>
             <td>Академия «Пик Надежды»</td>
             <td>Локация</td>
             <td>Элитное учебное заведение, объединяющее героев</td>
           </tr>
-          <tr>
-            <td><strong>Monokuma</strong></td>
-            <td>Монокума</td>
-            <td>Персонаж</td>
-            <td>Директор и организатор игры на выживание</td>
+          <tr data-group="terms">
+            <td><strong>Jabberwock Island</strong></td>
+            <td>Остров Джаббервок</td>
+            <td>Локация</td>
+            <td>Тропический архипелаг, где проходит школьная поездка</td>
           </tr>
-          <tr>
+          <tr data-group="terms">
             <td><strong>Rebuttal Showdown</strong></td>
             <td>Дуэль возражений</td>
             <td>Мини-игра</td>
             <td>Спор один на один с разрезанием реплик оппонента</td>
           </tr>
-          <tr>
+          <tr data-group="terms">
             <td><strong>Monocoins</strong></td>
             <td>Мономонеты</td>
             <td>Предметы</td>
             <td>Внутриигровая валюта для автомата с подарками</td>
           </tr>
+
+          <!-- Вкладка 2: Персонажи и таланты (19 героев с официального сайта) -->
+<!-- Вкладка 2: Персонажи и таланты (19 героев) -->
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Hajime.jpg" alt="Hajime Hinata" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Hajime Hinata</strong>
+              </div>
+            </td>
+            <td>Хадзимэ Хината</td>
+            <td>Абсолютный ??? (Ultimate ???)</td>
+            <td>Главный герой, потерявший воспоминания о своём таланте</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Nagito.jpg" alt="Nagito Komaeda" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Nagito Komaeda</strong>
+              </div>
+            </td>
+            <td>Нагито Комаэда</td>
+            <td>Абсолютный Везунчик (Ultimate Lucky Student)</td>
+            <td>Одержим идеей надежды, поступил в академию по лотерее</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Chiaki.jpg" alt="Chiaki Nanami" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Chiaki Nanami</strong>
+              </div>
+            </td>
+            <td>Чиаки Нанами</td>
+            <td>Абсолютный Геймер (Ultimate Gamer)</td>
+            <td>Мастер видеоигр любых жанров, часто засыпает на ходу</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Sakutaro.jpg" alt="Sakutaro Higashi" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Sakutaro Higashi</strong>
+              </div>
+            </td>
+            <td>Сакутаро Хигаши</td>
+            <td>Талант неизвестен</td>
+            <td>Новый загадочный ученик, появляющийся в Slayhem Mode</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Byakuya.jpg" alt="Byakuya Togami" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Byakuya Togami</strong>
+              </div>
+            </td>
+            <td>Бьякуя Тогами</td>
+            <td>Абсолютный Богатый Наследник (Ultimate Affluent Progeny)</td>
+            <td>Глава корпорации Тогами, берёт на себя роль лидера группы</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Gundham.jpg" alt="Gundham Tanaka" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Gundham Tanaka</strong>
+              </div>
+            </td>
+            <td>Гандам Танака</td>
+            <td>Абсолютный Животновод (Ultimate Animal Breeder)</td>
+            <td>Укротитель животных, путешествует с четырьмя хомяками</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Kazuichi.jpg" alt="Kazuichi Soda" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Kazuichi Soda</strong>
+              </div>
+            </td>
+            <td>Казуичи Сода</td>
+            <td>Абсолютный Механик (Ultimate Mechanic)</td>
+            <td>Специалист по ремонту любой техники, легко впадает в панику</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Fuyuhiko.jpg" alt="Fuyuhiko Kuzuryu" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Fuyuhiko Kuzuryu</strong>
+              </div>
+            </td>
+            <td>Фуюхико Кузурю</td>
+            <td>Абсолютный Якудза (Ultimate Yakuza)</td>
+            <td>Наследник клана Кузурю, держится особняком от остальных</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Peko.jpg" alt="Peko Pekoyama" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Peko Pekoyama</strong>
+              </div>
+            </td>
+            <td>Пеко Пекояма</td>
+            <td>Абсолютная Мечница (Ultimate Swordswoman)</td>
+            <td>Мастер кэндо, всегда носит с собой бамбуковый меч</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Sonia.jpg" alt="Sonia Nevermind" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Sonia Nevermind</strong>
+              </div>
+            </td>
+            <td>Сония Невермайнд</td>
+            <td>Абсолютная Принцесса (Ultimate Princess)</td>
+            <td>Член королевской семьи европейского государства Новоселик</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Ibuki.jpg" alt="Ibuki Mioda" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Ibuki Mioda</strong>
+              </div>
+            </td>
+            <td>Ибуки Миода</td>
+            <td>Абсолютный Музыкант (Ultimate Musician)</td>
+            <td>Бывшая гитаристка популярной школьной рок-группы</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Mikan.jpg" alt="Mikan Tsumiki" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Mikan Tsumiki</strong>
+              </div>
+            </td>
+            <td>Микан Цумики</td>
+            <td>Абсолютная Медсестра (Ultimate Nurse)</td>
+            <td>Обладает глубокими медицинскими познаниями, но крайне застенчива</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Mahiru.jpg" alt="Mahiru Koizumi" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Mahiru Koizumi</strong>
+              </div>
+            </td>
+            <td>Махиру Коизуми</td>
+            <td>Абсолютный Фотограф (Ultimate Photographer)</td>
+            <td>Специализируется на портретной съёмке, строга и ответственна</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Hiyoko.jpg" alt="Hiyoko Saionji" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Hiyoko Saionji</strong>
+              </div>
+            </td>
+            <td>Хиёко Сайонджи</td>
+            <td>Абсолютная Традиционная Танцовщица (Ultimate Traditional Dancer)</td>
+            <td>Восходящая звезда японского классического танца с острым языком</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Akane.jpg" alt="Akane Owari" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Akane Owari</strong>
+              </div>
+            </td>
+            <td>Аканэ Овари</td>
+            <td>Абсолютная Гимнастка (Ultimate Gymnast)</td>
+            <td>Супер-атлетка, полагающаяся на инстинкты и физическую силу</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Nekomaru.jpg" alt="Nekomaru Nidai" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Nekomaru Nidai</strong>
+              </div>
+            </td>
+            <td>Нэкомару Нидай</td>
+            <td>Абсолютный Спортивный Менеджер (Ultimate Team Manager)</td>
+            <td>Тренер, способный вывести любую команду на национальный уровень</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Teruteru.jpg" alt="Teruteru Hanamura" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Teruteru Hanamura</strong>
+              </div>
+            </td>
+            <td>Тэрутэру Ханамура</td>
+            <td>Абсолютный Повар (Ultimate Cook)</td>
+            <td>Кулинар мирового класса, предпочитающий называть себя шеф-поваром</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Monokuma.jpg" alt="Monokuma" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Monokuma</strong>
+              </div>
+            </td>
+            <td>Монокума</td>
+            <td>Директор академии (Headmaster)</td>
+            <td>Механический медведь, организовавший игру на выживание</td>
+          </tr>
+          <tr data-group="characters" style="display: none;">
+            <td>
+              <div class="char-cell">
+                <img src="img/chars/Monomi.jpg" alt="Monomi" class="char-avatar" onclick="openFullscreenImage(this)" onerror="this.style.display='none'">
+                <strong>Monomi</strong>
+              </div>
+            </td>
+            <td>Мономи</td>
+            <td>Учитель (Teacher)</td>
+            <td>Плюшевый кролик, пытающийся защитить учеников от Монокумы</td>
+          </tr>
+
           <tr id="noResultsRow" style="display: none;">
-            <td colspan="4" class="empty-search">По вашему запросу термины не найдены.</td>
+            <td colspan="4" class="empty-search">По вашему запросу записи не найдены.</td>
           </tr>
         </tbody>
       </table>
@@ -398,7 +631,7 @@
         </svg>
       </a>
     </div>
-    <p class="footer-copy">Фанатский некоммерческий проект локализации Danganronpa 2x2 • 2026</p>
+    <p class="footer-copy">Фанатский некоммерческий проект локализации Danganronpa 2x2 • 2026–2027</p>
   </footer>
 
 </body>
