@@ -121,20 +121,55 @@
     </div>
   </section>
 
-  <!-- Секция: Анонс-трейлер игры -->
+ <!-- Секция: Официальные трейлеры игры -->
   <section id="trailer">
-    <h2 class="section-heading">Анонс-трейлер Danganronpa 2x2</h2>
+    <h2 class="section-heading">Официальные трейлеры Danganronpa 2x2</h2>
     <div class="video-card">
-      <iframe
-        class="trailer-video"
-        src="https://www.youtube.com/embed/ID_ВИДЕО"
-        title="Анонс-трейлер Danganronpa 2x2"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
-      <p class="video-caption">
-        Официальный трейлер переиздания. Именно на базе анонсов и материалов игры составляется первичный глоссарий имён, талантов и интерфейсных элементов.
-      </p>
+      <div class="trailer-header">
+        <div class="trailer-tabs" role="tablist" aria-label="Выбор трейлера">
+          <button type="button" class="trailer-tab-btn active" data-trailer="intro">
+            <span>Introduction Trailer</span>
+            <small class="tab-time">01:47</small>
+          </button>
+          <button type="button" class="trailer-tab-btn" data-trailer="system">
+            <span>System Trailer</span>
+            <small class="tab-time">03:20</small>
+          </button>
+          <button type="button" class="trailer-tab-btn" data-trailer="teaser">
+            <span>Teaser Trailer</span>
+            <small class="tab-time">00:49</small>
+          </button>
+        </div>
+        <span id="trailerMetaBadge" class="vn-hud">Spike Chunsoft • Анонс даты</span>
+      </div>
+
+      <div class="video-frame-wrap">
+        <iframe
+          id="trailerFrame"
+          class="trailer-video"
+          src="https://www.youtube.com/embed/kaYwJ6wq5cs"
+          title="Danganronpa 2x2 — Introduction Trailer"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+
+      <div class="video-footer">
+        <p id="trailerCaption" class="video-caption">
+          Официальный трейлер анонса даты релиза (14 января 2027) и двух сюжетных режимов — Original и Slayhem Mode.
+        </p>
+        <a
+          id="trailerDirectLink"
+          class="yt-watch-btn"
+          href="https://www.youtube.com/watch?v=kaYwJ6wq5cs"
+          target="_blank"
+          rel="noopener"
+        >
+          Открыть на YouTube ↗
+        </a>
+      </div>
     </div>
   </section>
 

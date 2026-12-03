@@ -450,31 +450,143 @@ section {
   background-color: var(--accent-hover);
 }
 
-/* Блок видео-трейлера */
+/* Блок видео-трейлеров */
 .video-card {
   background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
+  border: 2px solid var(--border-color);
   border-radius: 14px;
-  padding: 20px;
+  padding: 22px;
   max-width: 860px;
   margin: 0 auto;
-  text-align: center;
   box-shadow: var(--card-shadow);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.video-card:hover {
+  border-color: var(--accent);
+}
+
+.trailer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.trailer-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trailer-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.trailer-tab-btn .tab-time {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .trailer-tab-btn .tab-time {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.trailer-tab-btn.active,
+.trailer-tab-btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.trailer-tab-btn.active .tab-time,
+.trailer-tab-btn:hover .tab-time {
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+}
+
+.video-frame-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  background-color: #000000;
 }
 
 .trailer-video {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: none;
-  border-radius: 10px;
-  background-color: #000000;
   display: block;
 }
 
+.video-local-notice {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: rgba(255, 46, 126, 0.12);
+  border: 1px dashed var(--accent);
+  color: var(--text-main);
+  font-size: 13px;
+  text-align: left;
+}
+
+.video-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
 .video-caption {
-  margin: 14px 0 0;
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
   font-size: 14px;
   color: var(--text-muted);
+}
+
+.yt-watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background-color: var(--bg-main);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.yt-watch-btn:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 /* Фильтр и сетка галереи из 6 карточек */

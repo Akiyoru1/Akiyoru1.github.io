@@ -140,6 +140,63 @@ toggleLangBtn.addEventListener('click', () => {
 
 renderDialogueDemo();
 
+// --- Переключение официальных трейлеров ---
+const trailersData = {
+  intro: {
+    id: 'kaYwJ6wq5cs',
+    badge: 'Spike Chunsoft • Анонс даты',
+    title: 'Danganronpa 2x2 — Introduction Trailer',
+    caption: 'Официальный трейлер анонса даты релиза (14 января 2027) и двух сюжетных режимов — Original и Slayhem Mode.'
+  },
+  system: {
+    id: 'ReJkYcgSneE',
+    badge: 'Spike Chunsoft • Геймплей и суд',
+    title: 'Danganronpa 2x2 — System Trailer',
+    caption: 'Обзор игровых механик, интерфейса расследований и обновлённых элементов Классного суда, по которым составляется глоссарий HUD.'
+  },
+  teaser: {
+    id: 'M8LGot_GCEE',
+    badge: 'Spike Chunsoft • Первый тизер',
+    title: 'Danganronpa 2x2 — Teaser Trailer',
+    caption: 'Первый тизер-анонс переиздания с демонстрацией обновлённого визуального стиля острова Бармаглот.'
+  }
+};
+
+const trailerTabButtons = document.querySelectorAll('.trailer-tab-btn');
+const trailerFrame = document.getElementById('trailerFrame');
+const trailerCaption = document.getElementById('trailerCaption');
+const trailerDirectLink = document.getElementById('trailerDirectLink');
+const trailerMetaBadge = document.getElementById('trailerMetaBadge');
+const localFileNotice = document.getElementById('localFileNotice');
+
+if (window.location.protocol === 'file:' && localFileNotice) {
+  localFileNotice.style.display = 'block';
+}
+
+trailerTabButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const selected = trailersData[btn.dataset.trailer];
+    if (!selected) return;
+
+    trailerTabButtons.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    if (trailerFrame) {
+      trailerFrame.src = `https://www.youtube.com/embed/${selected.id}`;
+      trailerFrame.title = selected.title;
+    }
+    if (trailerCaption) {
+      trailerCaption.textContent = selected.caption;
+    }
+    if (trailerDirectLink) {
+      trailerDirectLink.href = `https://www.youtube.com/watch?v=${selected.id}`;
+    }
+    if (trailerMetaBadge) {
+      trailerMetaBadge.textContent = selected.badge;
+    }
+  });
+});
+
 // --- 4. Фильтрация карточек галереи ---
 const filterButtons = document.querySelectorAll('.filter-btn');
 const galleryCards = document.querySelectorAll('.cards-grid .column');
