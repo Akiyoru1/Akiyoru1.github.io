@@ -1,5 +1,5 @@
 // Код с картинки-капчи (поменяй на свой текст, который написан на img/capcha.jpg)
-const CAPTCHA_CODE = 'DR2X2';
+const CAPTCHA_CODE = '11037';
 
 // --- 1. Слайдер изображений (ручное переключение) ---
 const slider = document.querySelector('.slider');
