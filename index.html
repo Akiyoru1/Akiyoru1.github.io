@@ -23,8 +23,9 @@
       <nav>
         <ul>
           <li><a href="#section1">О проекте</a></li>
-          <li><a href="#section2">Об игре и этапы</a></li>
-          <li><a href="#roadmap">План работы</a></li>
+          <li><a href="#demo-translation">Пример перевода</a></li>
+          <li><a href="#section2">Галерея</a></li>
+          <li><a href="#roadmap">План и глоссарий</a></li>
           <li><a href="#section3">Обратная связь</a></li>
         </ul>
       </nav>
@@ -45,6 +46,7 @@
     </div>
     <button class="prev-button" type="button" aria-label="Посмотреть предыдущий слайд">&lt;</button>
     <button class="next-button" type="button" aria-label="Посмотреть следующий слайд">&gt;</button>
+    <div id="sliderDots" class="slider-dots" aria-label="Выбор слайда"></div>
     <div id="slideCounter" class="slide-counter">1 / 4</div>
   </div>
 
@@ -53,19 +55,18 @@
     <div class="text_o_nas">
       <h2>О проекте локализации</h2>
       <p>
-        <strong>Danganronpa 2x2</strong> — долгожданное переосмысление культовой детективной визуальной новеллы.
+        <strong>Danganronpa 2x2</strong> — переосмысление культовой детективной визуальной новеллы.
         Этот сайт создан как стартовая площадка моего первого сольного хобби-проекта по переводу игры на русский язык.
       </p>
       <p>
-        Главная цель — аккуратно перенести атмосферу оригинального и нового сценария, перевести интерфейс, меню и сюжетные
-        диалоги, сохранив игру слов и характер каждого персонажа. Сейчас проект находится на стадии подготовки
-        к релизу игры и изучения необходимых инструментов.
+        Главная цель — аккуратно перенести атмосферу оригинального сценария, перевести интерфейс, меню и сюжетные
+        диалоги, сохранив игру слов и характер каждого персонажа.
       </p>
 
       <div class="project-stats">
         <div class="stat-box">
           <span class="stat-label">Статус</span>
-          <span class="stat-value">Подготовка к релизу</span>
+          <span class="stat-value">Подготовка и разбор</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">Формат</span>
@@ -79,23 +80,79 @@
     </div>
   </section>
 
-  <!-- Секция 2: Галерея из 6 карточек (3 об игре + 3 об этапах перевода) -->
+  <!-- Новая секция: Интерактивный пример перевода (EN <-> RU) -->
+  <section id="demo-translation">
+    <h2 class="section-heading">Интерактивный пример локализации</h2>
+    <div class="vn-window">
+      <div class="vn-topbar">
+        <div class="scene-tabs" role="tablist" aria-label="Выбор сцены">
+          <button type="button" class="scene-btn active" data-scene="0">Сцена 1: Остров</button>
+          <button type="button" class="scene-btn" data-scene="1">Сцена 2: Классный суд</button>
+          <button type="button" class="scene-btn" data-scene="2">Сцена 3: Монокума</button>
+        </div>
+        <span id="vnHudTag" class="vn-hud">Prologue • Investigation</span>
+      </div>
+
+      <div class="vn-dialogue-box">
+        <div class="vn-header-row">
+          <span id="vnSpeaker" class="vn-speaker">Hajime Hinata</span>
+          <span id="vnLangBadge" class="vn-lang-badge">Оригинал (EN)</span>
+        </div>
+        <p id="vnText" class="vn-text">
+          Wait a second... Why did this tropical island suddenly turn into a survival game?!
+        </p>
+      </div>
+
+      <div class="vn-controls">
+        <button id="toggleLangBtn" type="button" class="vn-toggle-btn">
+          Переключить на русский перевод (RU)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Новая секция: Анонс-трейлер игры -->
+<section id="trailer">
+  <h2 class="section-heading">Анонс-трейлер Danganronpa 2x2</h2>
+  <div class="video-card">
+    <iframe
+      class="trailer-video"
+      src="https://www.youtube.com/watch?v=c8FQVURlhxU"
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+    <p class="video-caption">
+      Официальный тизер-анонс переиздания. Именно на базе этих материалов составляется первичный глоссарий имён и интерфейсных элементов.
+    </p>
+  </div>
+</section>
+
+  <!-- Секция 2: Галерея из 6 карточек с фильтром категорий -->
   <section id="section2">
     <h2 class="section-heading">Особенности игры и этапы работы</h2>
 
-    <!-- Верхний ряд: знакомство с игрой -->
-    <div class="column-container">
-      <div class="column">
+    <div class="filter-bar" role="group" aria-label="Фильтр карточек">
+      <button type="button" class="filter-btn active" data-filter="all">Все карточки (6)</button>
+      <button type="button" class="filter-btn" data-filter="game">Об игре (3)</button>
+      <button type="button" class="filter-btn" data-filter="work">Этапы перевода (3)</button>
+    </div>
+
+    <div class="cards-grid">
+      <!-- Карточка 1 -->
+      <div class="column" data-category="game">
         <span class="card-tag">Об игре</span>
         <h3>Тропический остров и новый сюжет</h3>
         <img src="img/5.jpg" alt="Атмосфера игры" class="pic" onclick="openFullscreenImage(this)">
         <p>
-          События разворачиваются на солнечном острове Бармаглот, где беззаботный отдых быстро превращается
+          События разворачиваются на солнечном острове Джаббервок, где беззаботный отдых быстро превращается
           в психологическую игру на выживание с неожиданными сюжетными развилками.
         </p>
       </div>
 
-      <div class="column">
+      <!-- Карточка 2 -->
+      <div class="column" data-category="game">
         <span class="card-tag">Об игре</span>
         <h3>Харизматичные персонажи</h3>
         <img src="img/6.jpg" alt="Персонажи" class="pic" onclick="openFullscreenImage(this)">
@@ -105,7 +162,8 @@
         </p>
       </div>
 
-      <div class="column">
+      <!-- Карточка 3 -->
+      <div class="column" data-category="game">
         <span class="card-tag">Об игре</span>
         <h3>Динамичные классные суды</h3>
         <img src="img/7.jpg" alt="Классный суд" class="pic" onclick="openFullscreenImage(this)">
@@ -114,31 +172,31 @@
           на скорости — интерфейс мини-игр требует чёткого и лаконичного перевода.
         </p>
       </div>
-    </div>
 
-    <!-- Нижний ряд: этапы будущего перевода -->
-    <div class="column-container">
-      <div class="column">
+      <!-- Карточка 4 -->
+      <div class="column" data-category="work">
         <span class="card-tag tag-work">Этап 1</span>
         <h3>Разбор ресурсов и шрифты</h3>
         <img src="img/8.jpg" alt="Работа со шрифтами" class="pic" onclick="openFullscreenImage(this)">
         <p>
-          После выхода игры предстоит распаковать игровые архивы, изучить формат хранения текста
-          и подобрать кириллические шрифты, близкие по стилю к оригиналу.
+          Распаковка игровых архивов, изучение формата хранения текста
+          и подбор кириллических шрифтов, близких по стилю к оригиналу.
         </p>
       </div>
 
-      <div class="column">
+      <!-- Карточка 5 -->
+      <div class="column" data-category="work">
         <span class="card-tag tag-work">Этап 2</span>
         <h3>Перевод меню и диалогов</h3>
         <img src="img/9.jpg" alt="Перевод текста" class="pic" onclick="openFullscreenImage(this)">
         <p>
-          Составление единого глоссария имён, талантов и терминов, после чего начнётся последовательный
+          Составление единого глоссария имён, талантов и терминов, после чего идёт последовательный
           перевод системных сообщений, интерфейса и сюжетных глав.
         </p>
       </div>
 
-      <div class="column">
+      <!-- Карточка 6 -->
+      <div class="column" data-category="work">
         <span class="card-tag tag-work">Этап 3</span>
         <h3>Редактура и тестирование</h3>
         <img src="img/10.jpg" alt="Тестирование в игре" class="pic" onclick="openFullscreenImage(this)">
@@ -156,9 +214,9 @@
     </div>
   </section>
 
-  <!-- Дополнительная секция: Таблица дорожной карты -->
+  <!-- Секция дорожной карты -->
   <section id="roadmap">
-    <h2 class="section-heading">Дорожная карта подготовки</h2>
+    <h2 class="section-heading">Дорожная карта проекта</h2>
     <div class="table-wrapper">
       <table class="roadmap-table">
         <thead>
@@ -173,17 +231,17 @@
           <tr>
             <td>0. Подготовка</td>
             <td>Создание сайта-визитки, сбор справочных материалов и глоссария</td>
-            <td>В процессе</td>
+            <td>Выполняется</td>
             <td>
-              <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
             </td>
           </tr>
           <tr>
             <td>1. Техническая часть</td>
-            <td>Изучение структуры файлов после релиза, настройка кириллицы</td>
-            <td>Ожидание релиза</td>
+            <td>Изучение структуры архивов, распаковка текста и настройка кириллицы</td>
+            <td>В работе</td>
             <td>
-              <div class="progress-bar"><div class="progress-fill" style="width: 15%;"></div></div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 25%;"></div></div>
             </td>
           </tr>
           <tr>
@@ -201,6 +259,87 @@
             <td>
               <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
             </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Новая секция: Мини-глоссарий с живым поиском -->
+  <section id="glossary">
+    <h2 class="section-heading">Глоссарий терминов перевода</h2>
+    <div class="glossary-controls">
+      <input
+        type="search"
+        id="glossarySearch"
+        class="glossary-input"
+        placeholder="Поиск по термину или переводу (например: суд, пуля, монокума)..."
+        aria-label="Поиск по глоссарию"
+      >
+      <span id="glossaryCount" class="glossary-count">Показано: 8 из 8</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="glossaryTable" class="roadmap-table">
+        <thead>
+          <tr>
+            <th>Оригинал (EN)</th>
+            <th>Перевод (RU)</th>
+            <th>Категория</th>
+            <th>Примечание</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Class Trial</strong></td>
+            <td>Классный суд</td>
+            <td>Геймплей</td>
+            <td>Основной режим дебатов и поиска виновного</td>
+          </tr>
+          <tr>
+            <td><strong>Truth Bullet</strong></td>
+            <td>Пуля правды</td>
+            <td>Интерфейс</td>
+            <td>Улики и факты, используемые для опровержения лжи</td>
+          </tr>
+          <tr>
+            <td><strong>Nonstop Debate</strong></td>
+            <td>Нон-стоп дебаты</td>
+            <td>Мини-игра</td>
+            <td>Скоростное обсуждение с поиском слабых мест в репликах</td>
+          </tr>
+          <tr>
+            <td><strong>Ultimate</strong></td>
+            <td>Абсолютный</td>
+            <td>Титулы</td>
+            <td>Обозначение уникального таланта каждого ученика</td>
+          </tr>
+          <tr>
+            <td><strong>Hope's Peak Academy</strong></td>
+            <td>Академия «Пик Надежды»</td>
+            <td>Локация</td>
+            <td>Элитное учебное заведение, объединяющее героев</td>
+          </tr>
+          <tr>
+            <td><strong>Monokuma</strong></td>
+            <td>Монокума</td>
+            <td>Персонаж</td>
+            <td>Директор и организатор игры на выживание</td>
+          </tr>
+          <tr>
+            <td><strong>Rebuttal Showdown</strong></td>
+            <td>Дуэль возражений</td>
+            <td>Мини-игра</td>
+            <td>Спор один на один с разрезанием реплик оппонента</td>
+          </tr>
+          <tr>
+            <td><strong>Monocoins</strong></td>
+            <td>Мономонеты</td>
+            <td>Предметы</td>
+            <td>Внутриигровая валюта для автомата с подарками</td>
+          </tr>
+          <tr id="noResultsRow" style="display: none;">
+            <td colspan="4" class="empty-search">По вашему запросу термины не найдены.</td>
           </tr>
         </tbody>
       </table>
