@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danganronpa 2x2 — Фанатская локализация</title>
+  <link rel="shortcut icon" href="img/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-theme="dark">
+
+  <!-- Шапка сайта -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Логотип проекта">
+        </div>
+        <h1 class="site-title">Danganronpa 2x2 — Русификатор</h1>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#section1">О проекте</a></li>
+          <li><a href="#section2">Об игре и этапы</a></li>
+          <li><a href="#roadmap">План работы</a></li>
+          <li><a href="#section3">Обратная связь</a></li>
+        </ul>
+      </nav>
+
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Переключить тему">
+        Светлая тема
+      </button>
+    </div>
+  </header>
+
+  <!-- Слайдер изображений -->
+  <div class="slider-container">
+    <div class="slider">
+      <img src="img/1.jpg" alt="Скриншот Danganronpa 2x2 — 1" onclick="openFullscreenImage(this)">
+      <img src="img/2.jpg" alt="Скриншот Danganronpa 2x2 — 2" onclick="openFullscreenImage(this)">
+      <img src="img/3.jpg" alt="Скриншот Danganronpa 2x2 — 3" onclick="openFullscreenImage(this)">
+      <img src="img/4.jpg" alt="Скриншот Danganronpa 2x2 — 4" onclick="openFullscreenImage(this)">
+    </div>
+    <button class="prev-button" type="button" aria-label="Посмотреть предыдущий слайд">&lt;</button>
+    <button class="next-button" type="button" aria-label="Посмотреть следующий слайд">&gt;</button>
+    <div id="slideCounter" class="slide-counter">1 / 4</div>
+  </div>
+
+  <!-- Секция 1: О проекте -->
+  <section id="section1">
+    <div class="text_o_nas">
+      <h2>О проекте локализации</h2>
+      <p>
+        <strong>Danganronpa 2x2</strong> — долгожданное переосмысление культовой детективной визуальной новеллы.
+        Этот сайт создан как стартовая площадка моего первого сольного хобби-проекта по переводу игры на русский язык.
+      </p>
+      <p>
+        Главная цель — аккуратно перенести атмосферу оригинального и нового сценария, перевести интерфейс, меню и сюжетные
+        диалоги, сохранив игру слов и характер каждого персонажа. Сейчас проект находится на стадии подготовки
+        к релизу игры и изучения необходимых инструментов.
+      </p>
+
+      <div class="project-stats">
+        <div class="stat-box">
+          <span class="stat-label">Статус</span>
+          <span class="stat-value">Подготовка к релизу</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Формат</span>
+          <span class="stat-value">Сольный хобби-проект</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Охват</span>
+          <span class="stat-value">Интерфейс + Сюжет</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Секция 2: Галерея из 6 карточек (3 об игре + 3 об этапах перевода) -->
+  <section id="section2">
+    <h2 class="section-heading">Особенности игры и этапы работы</h2>
+
+    <!-- Верхний ряд: знакомство с игрой -->
+    <div class="column-container">
+      <div class="column">
+        <span class="card-tag">Об игре</span>
+        <h3>Тропический остров и новый сюжет</h3>
+        <img src="img/5.jpg" alt="Атмосфера игры" class="pic" onclick="openFullscreenImage(this)">
+        <p>
+          События разворачиваются на солнечном острове Бармаглот, где беззаботный отдых быстро превращается
+          в психологическую игру на выживание с неожиданными сюжетными развилками.
+        </p>
+      </div>
+
+      <div class="column">
+        <span class="card-tag">Об игре</span>
+        <h3>Харизматичные персонажи</h3>
+        <img src="img/6.jpg" alt="Персонажи" class="pic" onclick="openFullscreenImage(this)">
+        <p>
+          Шестнадцать учеников с уникальными талантами, сотнями реплик и фирменным юмором.
+          Передача их манеры речи — одна из самых интересных задач при адаптации текста.
+        </p>
+      </div>
+
+      <div class="column">
+        <span class="card-tag">Об игре</span>
+        <h3>Динамичные классные суды</h3>
+        <img src="img/7.jpg" alt="Классный суд" class="pic" onclick="openFullscreenImage(this)">
+        <p>
+          Расследование улик и напряжённые дебаты, где нужно искать противоречия в словах оппонентов
+          на скорости — интерфейс мини-игр требует чёткого и лаконичного перевода.
+        </p>
+      </div>
+    </div>
+
+    <!-- Нижний ряд: этапы будущего перевода -->
+    <div class="column-container">
+      <div class="column">
+        <span class="card-tag tag-work">Этап 1</span>
+        <h3>Разбор ресурсов и шрифты</h3>
+        <img src="img/8.jpg" alt="Работа со шрифтами" class="pic" onclick="openFullscreenImage(this)">
+        <p>
+          После выхода игры предстоит распаковать игровые архивы, изучить формат хранения текста
+          и подобрать кириллические шрифты, близкие по стилю к оригиналу.
+        </p>
+      </div>
+
+      <div class="column">
+        <span class="card-tag tag-work">Этап 2</span>
+        <h3>Перевод меню и диалогов</h3>
+        <img src="img/9.jpg" alt="Перевод текста" class="pic" onclick="openFullscreenImage(this)">
+        <p>
+          Составление единого глоссария имён, талантов и терминов, после чего начнётся последовательный
+          перевод системных сообщений, интерфейса и сюжетных глав.
+        </p>
+      </div>
+
+      <div class="column">
+        <span class="card-tag tag-work">Этап 3</span>
+        <h3>Редактура и тестирование</h3>
+        <img src="img/10.jpg" alt="Тестирование в игре" class="pic" onclick="openFullscreenImage(this)">
+        <p>
+          Проверка готового текста непосредственно в игре: вычитка опечаток, контроль переносов строк
+          в диалоговых окнах и сборка финального патча.
+        </p>
+      </div>
+    </div>
+
+    <!-- Модальное окно полноэкранного просмотра -->
+    <div id="fullscreen-container" class="hidden" onclick="closeFullscreenOnBackdrop(event)">
+      <span class="close-button" onclick="closeFullscreenImage()">&times;</span>
+      <img src="" alt="Полноэкранное изображение" id="fullscreen-image">
+    </div>
+  </section>
+
+  <!-- Дополнительная секция: Таблица дорожной карты -->
+  <section id="roadmap">
+    <h2 class="section-heading">Дорожная карта подготовки</h2>
+    <div class="table-wrapper">
+      <table class="roadmap-table">
+        <thead>
+          <tr>
+            <th>Этап</th>
+            <th>Основные задачи</th>
+            <th>Статус</th>
+            <th>Готовность</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0. Подготовка</td>
+            <td>Создание сайта-визитки, сбор справочных материалов и глоссария</td>
+            <td>В процессе</td>
+            <td>
+              <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+            </td>
+          </tr>
+          <tr>
+            <td>1. Техническая часть</td>
+            <td>Изучение структуры файлов после релиза, настройка кириллицы</td>
+            <td>Ожидание релиза</td>
+            <td>
+              <div class="progress-bar"><div class="progress-fill" style="width: 15%;"></div></div>
+            </td>
+          </tr>
+          <tr>
+            <td>2. Перевод текста</td>
+            <td>Перевод главного меню, интерфейса, описаний улик и сюжета</td>
+            <td>Запланировано</td>
+            <td>
+              <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+            </td>
+          </tr>
+          <tr>
+            <td>3. Релиз русификатора</td>
+            <td>Внутриигровой тест, исправление багов и публикация сборки</td>
+            <td>Запланировано</td>
+            <td>
+              <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Секция 3: Форма обратной связи -->
+  <section id="section3">
+    <h2 class="section-heading">Подписаться на новости или предложить помощь</h2>
+    <form id="feedbackForm" class="obratnuj-zvonok" autocomplete="off">
+      <div class="form-zvonok">
+        <div>
+          <label for="userName">Ваше имя или никнейм <span>*</span></label>
+          <input id="userName" type="text" name="name" placeholder="Например, Алексей" required>
+        </div>
+        <div>
+          <label for="userContact">Telegram или Email для связи <span>*</span></label>
+          <input id="userContact" type="text" name="phone" placeholder="@username или mail@example.com" required>
+        </div>
+        <div>
+          <label for="userMessage">Сообщение (чем хотите помочь или пожелания)</label>
+          <input id="userMessage" type="text" name="message" placeholder="Хочу поучаствовать в тестировании...">
+        </div>
+        <div>
+          <label for="userCaptcha">Введите код с картинки <span>*</span></label>
+          <input id="userCaptcha" type="text" name="capcha" placeholder="Код с изображения ниже" required>
+        </div>
+
+        <img src="img/capcha.jpg" alt="Проверочный код" class="capcha-img">
+
+        <input class="bot-send-mail" type="submit" value="Отправить заявку">
+        <div id="formStatus" class="form-status" aria-live="polite"></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Кнопка быстрой прокрутки вверх -->
+  <button id="scrollToTopButton" type="button">▲ Вверх</button>
+
+  <!-- Подвал сайта -->
+  <footer>
+    <div class="social-icons">
+      <a href="https://web.telegram.org/" target="_blank" rel="noopener" class="social-icon" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+        </svg>
+      </a>
+      <a href="https://vk.com/" target="_blank" rel="noopener" class="social-icon" aria-label="ВКонтакте">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.87 13.56h-1.45c-.55 0-.72-.44-1.7-1.43-.86-.83-1.23-.94-1.45-.94-.3 0-.38.08-.38.49v1.31c0 .35-.11.56-1.04.56-1.54 0-3.25-.93-4.45-2.67-1.81-2.54-2.3-4.45-2.3-4.84 0-.21.08-.41.49-.41h1.45c.37 0 .51.17.65.56.71 2.06 1.91 3.86 2.4 3.86.18 0 .27-.08.27-.55v-2.13c-.06-.99-.58-1.07-.58-1.42 0-.17.14-.34.37-.34h2.28c.31 0 .42.16.42.53v2.87c0 .31.14.42.23.42.18 0 .34-.11.68-.45 1.05-1.18 1.8-2.99 1.8-2.99.1-.21.27-.41.64-.41h1.45c.44 0 .53.22.44.53-.18.84-1.93 3.31-1.93 3.31-.15.25-.21.36 0 .64.15.21.65.64.98 1.03.61.69 1.08 1.27 1.21 1.67.12.4-.07.6-.47.6z"/>
+        </svg>
+      </a>
+      <a href="https://github.com/" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/>
+        </svg>
+      </a>
+    </div>
+    <p class="footer-copy">Фанатский некоммерческий проект локализации Danganronpa 2x2 • 2026</p>
+  </footer>
+
+</body>
+</html>
